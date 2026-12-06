@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UTME Questiva — JAMB CBT Prep App</title>
+  <style>
+    :root {
+      --navy: #071942;
+      --royal: #0047AB;
+      --royal-light: #1D70F5;
+      --green: #008C3A;
+      --green-dark: #00662A;
+      --gold: #F5A623;
+      --gold-light: #FFD15C;
+      --bg: #F3F6FB;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(7, 25, 66, 0.18);
+    }
+
+    .brand-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      width: 62px;
+      height: 62px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.1;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .tagline {
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      font-style: italic;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-chip.pro {
+      background: rgba(0, 140, 58, 0.35);
+      border-color: #4ADE80;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .info-banner {
+      background: #fff;
+      border-left: 5px solid var(--green);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .info-banner p {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #E08E0B 100%);
+      color: var(--navy);
+    }
+
+    .btn-royal {
+      background: var(--royal);
+      color: #fff;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .subject-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--royal);
+      color: #fff;
+      border-color: var(--royal);
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .year-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .year-card:hover {
+      border-color: var(--royal-light);
+      transform: translateY(-2px);
+    }
+
+    .year-card.active-year {
+      border-color: var(--royal);
+      background: #EEF4FF;
+    }
+
+    .year-card.locked {
+      background: #F8FAFC;
+      border-style: dashed;
+    }
+
+    .year-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .year-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-free {
+      background: #DCFCE7;
+      color: var(--green-dark);
+    }
+
+    .tag-unlocked {
+      background: #DBEAFE;
+      color: var(--royal);
+    }
+
+    .tag-locked {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .cbt-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .cbt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .timer-pill {
+      background: var(--navy);
+      color: var(--gold-light);
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      color: var(--navy);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-item {
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .option-item.selected {
+      border-color: var(--royal);
+      background: #EFF6FF;
+      font-weight: 600;
+    }
+
+    .option-item.correct {
+      border-color: var(--green);
+      background: #DCFCE7;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger);
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .explanation-box {
+      background: #F8FAFC;
+      border-left: 4px solid var(--royal);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .cbt-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 25, 66, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 470px;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .bank-box {
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .bank-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .acct-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .input-group {
+      margin: 14px 0;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .code-list {
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .code-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .code-row.used {
+      background: #F1F5F9;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+      margin-top: 30px;
+    }
+
+    .admin-trigger {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      margin-left: 8px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-bar">
+      <div class="brand-left">
+        <div class="logo-wrap">
+          <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="qBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1E88E5"/>
+                <stop offset="55%" stop-color="#0047AB"/>
+                <stop offset="100%" stop-color="#061942"/>
+              </linearGradient>
+              <linearGradient id="swooshGold" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F59E0B"/>
+                <stop offset="50%" stop-color="#FBBF24"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+            <circle cx="56" cy="60" r="38" fill="none" stroke="url(#qBlue)" stroke-width="15"/>
+            <path d="M36 72 Q46 66 56 73 Q66 66 76 72 L76 79 Q66 73 56 80 Q46 73 36 79 Z" fill="#009E49"/>
+            <polygon points="56,42 76,51 56,60 36,51" fill="#071942"/>
+            <path d="M44 55 L44 63 Q56 69 68 63 L68 55" fill="#0D2863"/>
+            <line x1="72" y1="53" x2="72" y2="66" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="72" cy="67" r="2.2" fill="#F59E0B"/>
+            <polygon points="64,76 76,72 92,94 79,98" fill="url(#qBlue)"/>
+            <path d="M22 76 C12 96, 86 88, 98 34 C91 66, 26 86, 22 76 Z" fill="url(#swooshGold)"/>
+            <polygon points="98,14 101,23 111,23 103,29 106,38 98,32 90,38 93,29 85,23 95,23" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>UTME Questiva</h1>
+          <span class="badge-pill">JAMB CBT Prep App</span>
+          <div class="tagline">Practice • Learn • Pass</div>
+        </div>
+      </div>
+
+      <div id="statusChip" class="status-chip">
+        <span>Free Tier: 3 Years Unlocked</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="promoBanner" class="info-banner">
+      <p><strong>Welcome!</strong> Your first <strong>3 years (2022–2024)</strong> are unlocked free. Activate all 8 years for <strong>₦3,000</strong>.</p>
+      <button class="btn btn-gold" onclick="openPayModal('All Years')">Unlock All Years (₦3,000)</button>
+    </div>
+
+    <div class="section-title">1. Select Subject</div>
+    <div class="subject-tabs" id="subjectTabs"></div>
+
+    <div class="section-title">2. Select Exam Year (2022–2024 Free)</div>
+    <div class="year-grid" id="yearGrid"></div>
+
+    <div class="cbt-box">
+      <div class="cbt-header">
+        <div>
+          <strong id="examHeaderTitle" style="color: var(--navy); font-size: 1.05rem;">Use of English — 2024</strong>
+          <div id="questionCounter" style="font-size: 0.82rem; color: var(--muted);">Question 1 of 3</div>
+        </div>
+        <div class="timer-pill" id="timerDisplay">15:00</div>
+      </div>
+
+      <div class="q-text" id="questionText">Loading question...</div>
+      <div class="options-list" id="optionsList"></div>
+      <div class="explanation-box" id="explanationBox"></div>
+
+      <div class="cbt-controls">
+        <button class="btn btn-outline" onclick="prevQuestion()">← Previous</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-green" onclick="checkAnswer()">Check Answer</button>
+          <button class="btn btn-royal" onclick="nextQuestion()">Next →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal-card">
+      <div class="modal-title" id="modalHeading">Unlock Full Past Questions</div>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-top: 4px;">
+        Transfer <strong>₦3,000</strong> to the account below, send your receipt on WhatsApp, and enter your Activation Code.
+      </p>
+
+      <div class="bank-box">
+        <div class="bank-row">
+          <span>Bank Name:</span>
+          <strong>OPay</strong>
+        </div>
+        <div class="bank-row">
+          <span>Account Number:</span>
+          <div>
+            <span class="acct-num" id="acctNumText">8123800747</span>
+            <button class="btn btn-green" style="padding: 4px 10px; font-size: 0.75rem; margin-left: 6px;" onclick="copyAccount()">Copy</button>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span>Account Name:</span>
+          <strong>Nuel Ifeanyichukwu</strong>
+        </div>
+        <div class="bank-row">
+          <span>Amount:</span>
+          <strong style="color: var(--green-dark);">₦3,000.00</strong>
+        </div>
+        <div class="bank-row">
+          <span>Your Device ID:</span>
+          <strong id="deviceIdText">DEV-0000</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-green" style="width: 100%; margin-bottom: 10px;" onclick="sendWhatsAppReceipt()">
+        Send Receipt on WhatsApp
+      </button>
+
+      <div class="input-group">
+        <label for="codeInput">Already have a code? Enter it here:</label>
+        <input type="text" id="codeInput" class="text-input" placeholder="e.g. NUEL-XXXX-XXXX" />
+        <div class="error-msg" id="codeError">Invalid activation code. Please check and try again.</div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-outline" style="flex: 1;" onclick="closePayModal()">Close</button>
+        <button class="btn btn-royal" style="flex: 2;" onclick="submitActivationCode()">Activate Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-title">Admin Activation Code Manager</div>
+      <p style="font-size: 0.84rem; color: var(--muted);">
+        200 pre-generated codes for UTME Questiva. Click <strong>Copy</strong> to issue a code after confirming a ₦3,000 transfer.
+      </p>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+        <span id="issuedCountLabel" style="font-size: 0.82rem; font-weight: 700;">Issued: 0 / 200</span>
+        <button class="btn btn-royal" style="padding: 6px 12px; font-size: 0.8rem;" onclick="exportCodesTxt()">Export .TXT</button>
+      </div>
+
+      <div class="code-list" id="adminCodeList"></div>
+
+      <button class="btn btn-outline" style="width: 100%;" onclick="closeAdminModal()">Close Admin Panel</button>
+    </div>
+  </div>
+
+  <footer>
+    UTME Questiva • JAMB CBT Prep App — Practice • Learn • Pass
+    <button class="admin-trigger" onclick="openAdminPrompt()">Admin</button>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "2348123800747";
+    const ADMIN_PIN = "1234";
+    const FREE_YEARS = [2022, 2023, 2024];
+    const ALL_YEARS = [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018];
+    const SUBJECTS = ["Use of English", "Mathematics", "Physics", "Chemistry"];
+
+    function generate200Codes() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const codes = [];
+      let seed = 8123800747;
+      function nextRand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+      for (let i = 0; i < 200; i++) {
+        let p1 = "", p2 = "";
+        for (let j = 0; j < 4; j++) p1 += chars[Math.floor(nextRand() * chars.length)];
+        for (let j = 0; j < 4; j++) p2 += chars[Math.floor(nextRand() * chars.length)];
+        codes.push(`NUEL-${p1}-${p2}`);
+      }
+      return codes;
+    }
+
+    const VALID_CODES = generate200Codes();
+
+    const SAMPLE_QUESTIONS = {
+      "Use of English": [
+        {
+          q: "Choose the option nearest in meaning to the underlined word: The principal commended the students for their 'exemplary' conduct.",
+          options: ["A. Questionable", "B. Commendable", "C. Careless", "D. Rebellious"],
+          answer: 1,
+          exp: "'Exemplary' means serving as a desirable model or worthy of imitation, which aligns closest with 'commendable'."
+        },
+        {
+          q: "Select the word that best completes the sentence: Neither the teacher nor the students _____ present at the assembly.",
+          options: ["A. was", "B. were", "C. is", "D. has been"],
+          answer: 1,
+          exp: "With 'neither...nor', the verb agrees with the nearer subject ('students', plural), requiring 'were'."
+        },
+        {
+          q: "Identify the option with the same vowel sound as the underlined letters in 'beat':",
+          options: ["A. bit", "B. bread", "C. key", "D. sit"],
+          answer: 2,
+          exp: "'Beat' contains the long /iː/ vowel sound, which matches 'key' /kiː/."
+        }
+      ],
+      "Mathematics": [
+        {
+          q: "If 2x + 3 = 11, find the value of 3x - 2.",
+          options: ["A. 8", "B. 10", "C. 12", "D. 14"],
+          answer: 1,
+          exp: "2x = 11 - 3 = 8, so x = 4. Substituting x = 4 gives 3(4) - 2 = 10."
+        },
+        {
+          q: "Find the gradient of the line passing through points (2, 5) and (4, 11).",
+          options: ["A. 2", "B. 3", "C. 4", "D. 6"],
+          answer: 1,
+          exp: "Gradient m = (y2 - y1) / (x2 - x1) = (11 - 5) / (4 - 2) = 6 / 2 = 3."
+        },
+        {
+          q: "Simplify: (2³ × 2⁴) ÷ 2⁵",
+          options: ["A. 2", "B. 4", "C. 8", "D. 16"],
+          answer: 1,
+          exp: "Using laws of indices: 2^(3+4-5) = 2² = 4."
+        }
+      ],
+      "Physics": [
+        {
+          q: "Which of the following quantities is a vector quantity?",
+          options: ["A. Speed", "B. Mass", "C. Momentum", "D. Temperature"],
+          answer: 2,
+          exp: "Momentum has both magnitude and direction (p = mv), making it a vector quantity."
+        },
+        {
+          q: "A car accelerates uniformly from rest at 4 m/s² for 5 seconds. Calculate its final velocity.",
+          options: ["A. 9 m/s", "B. 15 m/s", "C. 20 m/s", "D. 25 m/s"],
+          answer: 2,
+          exp: "Using v = u + at: v = 0 + (4 × 5) = 20 m/s."
+        },
+        {
+          q: "The SI unit of electrical resistance is the:",
+          options: ["A. Ampere", "B. Volt", "C. Ohm", "D. Watt"],
+          answer: 2,
+          exp: "Electrical resistance is measured in Ohms (Ω)."
+        }
+      ],
+      "Chemistry": [
+        {
+          q: "What is the atomic number of an element whose atom contains 11 protons and 12 neutrons?",
+          options: ["A. 11", "B. 12", "C. 23", "D. 1"],
+          answer: 0,
+          exp: "Atomic number equals the number of protons in the nucleus, which is 11 (Sodium)."
+        },
+        {
+          q: "Which gas is liberated when dilute hydrochloric acid reacts with zinc granules?",
+          options: ["A. Oxygen", "B. Chlorine", "C. Hydrogen", "D. Carbon (IV) oxide"],
+          answer: 2,
+          exp: "Zn(s) + 2HCl(aq) → ZnCl₂(aq) + H₂(g). Hydrogen gas is evolved."
+        },
+        {
+          q: "The process of converting vegetable oil into margarine is known as:",
+          options: ["A. Saponification", "B. Hydrogenation", "C. Esterification", "D. Polymerization"],
+          answer: 1,
+          exp: "Catalytic hydrogenation adds hydrogen across unsaturated double bonds in vegetable oils."
+        }
+      ]
+    };
+
+    let state = {
+      isActivated: localStorage.getItem("uq_activated") === "true",
+      deviceId: localStorage.getItem("uq_device_id") || createDeviceId(),
+      issuedCodes: JSON.parse(localStorage.getItem("uq_issued_codes") || "[]"),
+      subject: "Use of English",
+      year: 2024,
+      qIndex: 0,
+      selectedOption: null,
+      showExplanation: false
+    };
+
+    function createDeviceId() {
+      const id = "DEV-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      localStorage.setItem("uq_device_id", id);
+      return id;
+    }
+
+    function renderHeaderStatus() {
+      const chip = document.getElementById("statusChip");
+      const banner = document.getElementById("promoBanner");
+      if (state.isActivated) {
+        chip.classList.add("pro");
+        chip.innerHTML = "<span>★ PRO: All Years Unlocked</span>";
+        banner.style.display = "none";
+      } else {
+        chip.classList.remove("pro");
+        chip.innerHTML = "<span>Free Tier: 3 Years Unlocked</span>";
+        banner.style.display = "flex";
+      }
+    }
+
+    function renderSubjects() {
+      const container = document.getElementById("subjectTabs");
+      container.innerHTML = SUBJECTS.map(sub => `
+        <button class="tab-btn ${state.subject === sub ? "active" : ""}" onclick="selectSubject('${sub}')">
+          ${sub}
+        </button>
+      `).join("");
+    }
+
+    function renderYears() {
+      const grid = document.getElementById("yearGrid");
+      grid.innerHTML = ALL_YEARS.map(yr => {
+        const isFree = FREE_YEARS.includes(yr);
+        const unlocked = state.isActivated || isFree;
+        const activeClass = state.year === yr ? "active-year" : "";
+        const lockClass = unlocked ? "" : "locked";
+        const tagHtml = state.isActivated
+          ? `<span class="year-tag tag-unlocked">Unlocked</span>`
+          : isFree
+            ? `<span class="year-tag tag-free">Free Access</span>`
+            : `<span class="year-tag tag-locked">🔒 ₦3,000</span>`;
+
+        return `
+          <div class="year-card ${activeClass} ${lockClass}" onclick="selectYear(${yr})">
+            <div class="year-num">${yr}</div>
+            ${tagHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderQuestion() {
+      const list = SAMPLE_QUESTIONS[state.subject];
+      const item = list[state.qIndex];
+      document.getElementById("examHeaderTitle").textContent = `${state.subject} — ${state.year} UTME`;
+      document.getElementById("questionCounter").textContent = `Question ${state.qIndex + 1} of ${list.length}`;
+      document.getElementById("questionText").textContent = item.q;
+
+      const optionsDiv = document.getElementById("optionsList");
+      optionsDiv.innerHTML = item.options.map((opt, idx) => {
+        let cls = "option-item";
+        if (state.showExplanation) {
+          if (idx === item.answer) cls += " correct";
+          else if (idx === state.selectedOption) cls += " wrong";
+        } else if (idx === state.selectedOption) {
+          cls += " selected";
+        }
+        return `<div class="${cls}" onclick="pickOption(${idx})">${opt}</div>`;
+      }).join("");
+
+      const expBox = document.getElementById("explanationBox");
+      if (state.showExplanation) {
+        expBox.style.display = "block";
+        expBox.innerHTML = `<strong>Explanation:</strong> ${item.exp}`;
+      } else {
+        expBox.style.display = "none";
+      }
+    }
+
+    function selectSubject(sub) {
+      state.subject = sub;
+      state.qIndex = 0;
+      state.selectedOption = null;
+      state.showExplanation = false;
+      renderSubjects();
+      renderQuestion();
+    }
+
+    function selectYear(yr) {
+      const unlocked = state.isActivated || FREE_YEARS.includes(yr);
+      if (!unlocked) {
+        openPayModal(yr);
+        return;
+      }
+      state.year = yr;
+      state.qIndex = 0;
+      state.selectedOption = null;
+      state.showExplanation = false;
+      renderYears();
+      renderQuestion();
+    }
+
+    function pickOption(idx) {
+      if (state.showExplanation) return;
+      state.selectedOption = idx;
+      renderQuestion();
+    }
+
+    function checkAnswer() {
+      if (state.selectedOption === null) {
+        alert("Please select an option first.");
+        return;
+      }
+      state.showExplanation = true;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      const list = SAMPLE_QUESTIONS[state.subject];
+      if (state.qIndex < list.length - 1) {
+        state.qIndex++;
+        state.selectedOption = null;
+        state.showExplanation = false;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.qIndex > 0) {
+        state.qIndex--;
+        state.selectedOption = null;
+        state.showExplanation = false;
+        renderQuestion();
+      }
+    }
+
+    function openPayModal(yr) {
+      document.getElementById("modalHeading").textContent =
+        yr === "All Years" ? "Unlock All Past Questions (₦3,000)" : `Unlock ${yr} Past Questions (₦3,000)`;
+      document.getElementById("deviceIdText").textContent = state.deviceId;
+      document.getElementById("codeError").style.display = "none";
+      document.getElementById("codeInput").value = "";
+      document.getElementById("payModal").classList.add("open");
+    }
+
+    function closePayModal() {
+      document.getElementById("payModal").classList.remove("open");
+    }
+
+    function copyAccount() {
+      navigator.clipboard.writeText("8123800747");
+      alert("OPay Account Number (8123800747) copied!");
+    }
+
+    function sendWhatsAppReceipt() {
+      const msg = encodeURIComponent(
+        `Hello Nuel, I just transferred ₦3,000 to your OPay account (8123800747) for UTME Questiva activation.\nMy Device ID: ${state.deviceId}\nHere is my payment receipt:`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function submitActivationCode() {
+      const entered = document.getElementById("codeInput").value.trim().toUpperCase();
+      const err = document.getElementById("codeError");
+
+      if (VALID_CODES.includes(entered)) {
+        state.isActivated = true;
+        localStorage.setItem("uq_activated", "true");
+        closePayModal();
+        renderHeaderStatus();
+        renderYears();
+        alert("Activation Successful! All past question years are now unlocked.");
+      } else {
+        err.style.display = "block";
+      }
+    }
+
+    function openAdminPrompt() {
+      const pin = prompt("Enter Admin PIN:");
+      if (pin === ADMIN_PIN) {
+        renderAdminCodes();
+        document.getElementById("adminModal").classList.add("open");
+      } else if (pin !== null) {
+        alert("Incorrect Admin PIN.");
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function renderAdminCodes() {
+      document.getElementById("issuedCountLabel").textContent =
+        `Issued: ${state.issuedCodes.length} / ${VALID_CODES.length}`;
+
+      const listDiv = document.getElementById("adminCodeList");
+      listDiv.innerHTML = VALID_CODES.map((code, i) => {
+        const used = state.issuedCodes.includes(code);
+        return `
+          <div class="code-row ${used ? "used" : ""}">
+            <span><strong>#${i + 1}</strong> &nbsp; ${code}</span>
+            <button class="btn ${used ? "btn-outline" : "btn-green"}" style="padding: 4px 10px; font-size: 0.75rem;"
+              onclick="issueCode('${code}')">
+              ${used ? "Issued" : "Copy & Issue"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function issueCode(code) {
+      navigator.clipboard.writeText(code);
+      if (!state.issuedCodes.includes(code)) {
+        state.issuedCodes.push(code);
+        localStorage.setItem("uq_issued_codes", JSON.stringify(state.issuedCodes));
+      }
+      renderAdminCodes();
+      alert(`Copied ${code} to clipboard and marked as issued!`);
+    }
+
+    function exportCodesTxt() {
+      const content = "UTME QUESTIVA - 200 ACTIVATION CODES\n" +
+        "OPay: 8123800747 | Nuel Ifeanyichukwu\n" +
+        "=====================================\n\n" +
+        VALID_CODES.map((c, idx) => `${idx + 1}. ${c}`).join("\n");
+
+      const blob = new Blob([content], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "UTME_Questiva_200_Codes.txt";
+      a.click();
+    }
+
+    let secondsRemaining = 15 * 60;
+    setInterval(() => {
+      if (secondsRemaining <= 0) return;
+      secondsRemaining--;
+      const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, "0");
+      const secs = String(secondsRemaining % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+    }, 1000);
+
+    renderHeaderStatus();
+    renderSubjects();
+    renderYears();
+    renderQuestion();
+  </script>
+</body>
+</html>
